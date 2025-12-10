@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -14,7 +15,7 @@ namespace Core
 
         private Dictionary<HiddenObjectView, HiddenObjectType> hiddenObjectViews = new();
 
-        public event Action<HiddenObjectType> OnHiddenObjectClicked;
+        public event Action<HiddenObjectType> OnFoundObject;
 
         public void InitHiddenObjects(List<HiddenObjectPosition> hiddenObjectsPositionsList)
         {
@@ -29,13 +30,25 @@ namespace Core
                     Debug.LogError("Add HiddenObjectConfig");
                     continue;
                 }
-                var hiddenObject = Instantiate(hiddenObjectViewSettings.prefab, hiddenObjectViewSettings.container);
-                hiddenObject.SetImage(hiddeObjectConfig.sprite);
+                var hiddenObject = Instantiate(hiddenObjectViewSettings.prefab, hiddenObjectViewSettings.container);//TODO pool
+                hiddenObject.SetImage(hiddeObjectConfig.sceneSprite);
                 hiddenObject.SetLocalPosition(hiddenObjectsPositionsList[i].position);
                 hiddenObject.OnClick += OnHiddenObjectClick;
                 
                 hiddenObjectViews.Add(hiddenObject, hiddenObjectsPositionsList[i].type);
             }
+        }
+
+        public void RemoveFoundObject(HiddenObjectType hiddenObjectType)
+        {
+            var hiddenObjectView = hiddenObjectViews.First(v => v.Value == hiddenObjectType).Key;
+            hiddenObjectViews.Remove(hiddenObjectView);
+            StartCoroutine(hiddenObjectView.FadeOut(1f, OnFadeFoundObjectView));
+        }
+
+        private void OnFadeFoundObjectView(HiddenObjectView hiddenObjectView)
+        {
+            Destroy(hiddenObjectView.gameObject);//TODO pool
         }
 
         private void OnHiddenObjectClick(HiddenObjectView hiddenObject)
@@ -46,7 +59,7 @@ namespace Core
                 return;
             }
             
-            OnHiddenObjectClicked?.Invoke(hiddenObjectViews[hiddenObject]);
+            OnFoundObject?.Invoke(hiddenObjectViews[hiddenObject]);
         }
 
         private void UnsubAll()

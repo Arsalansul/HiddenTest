@@ -9,10 +9,16 @@ public class SceneInstaller : MonoInstaller
     [SerializeField] private HiddenObjectsController hiddenObjectsController;
     [SerializeField] private HiddenObjectViewSettings hiddenObjectViewSettings;
     
+    [SerializeField] private UiSearchObjectsController uiSearchObjectsController;
+    [SerializeField] private UiSearchObjectViewSettings uiSearchObjectViewSettings;
+    
     public override void InstallBindings()
     {
         Container.Bind<HiddenObjectsController>().FromInstance(hiddenObjectsController).AsSingle();
         Container.Bind<HiddenObjectViewSettings>().FromInstance(hiddenObjectViewSettings).AsCached();
+        
+        Container.Bind<UiSearchObjectsController>().FromInstance(uiSearchObjectsController).AsSingle();
+        Container.Bind<UiSearchObjectViewSettings>().FromInstance(uiSearchObjectViewSettings).AsCached();
     }
 }
 
@@ -20,5 +26,12 @@ public class SceneInstaller : MonoInstaller
 public class HiddenObjectViewSettings
 {
     public HiddenObjectView prefab;
+    public Transform container;
+}
+
+[Serializable]
+public class UiSearchObjectViewSettings
+{
+    public UiSearchObjectView prefab;
     public Transform container;
 }

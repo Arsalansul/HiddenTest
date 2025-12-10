@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -28,9 +29,28 @@ namespace Views
             rectTransform.localPosition = position;
         }
         
+        public IEnumerator FadeOut(float fadeTime, Action<HiddenObjectView> callback)
+        {
+            image.raycastTarget = false;
+            var startColor = image.color;
+            var endColor = new Color(startColor.r, startColor.g, startColor.b, 0f);
+
+            float elapsedTime = 0f;
+            while (elapsedTime < fadeTime)
+            {
+                elapsedTime += Time.deltaTime;
+                image.color = Color.Lerp(startColor, endColor, elapsedTime / fadeTime);
+                yield return null;
+            }
+
+            image.color = endColor;
+            callback?.Invoke(this);
+        }
+        
         private void OnEnable()
         {
             image.SetNativeSize();
+            image.raycastTarget = true;
         }
     }
 }

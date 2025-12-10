@@ -34,7 +34,9 @@ public class TimerSettings
 public class HiddenObject
 {
     public HiddenObjectType type;
-    public Sprite sprite;
+    public string name;
+    public Sprite sceneSprite;
+    public Sprite uiSprite;
 }
 
 [Serializable]
