@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fe10f19c1745c04f858a282e89e25a5, type: 3}
+  m_Name: ConfigInstaller
+  m_EditorClassIdentifier: Assembly-CSharp::ConfigInstaller
+  levelSettingsList:
+  - timerSettings:
+      enabled: 1
+      timeInSeconds: 120
+    hiddenObjectsListType: 0
+    hiddenObjectsPositionsList:
+    - type: 0
+      position: {x: 538, y: 189}
+    - type: 1
+      position: {x: -298.8, y: 178.6}
+    - type: 2
+      position: {x: -227, y: -288}
+  - timerSettings:
+      enabled: 1
+      timeInSeconds: 180
+    hiddenObjectsListType: 1
+    hiddenObjectsPositionsList:
+    - type: 3
+      position: {x: 0, y: 0}
+    - type: 4
+      position: {x: 0, y: 0}
+    - type: 5
+      position: {x: 0, y: 0}
+  hiddenObjectsConfig:
+  - type: 0
+    sprite: {fileID: 21300000, guid: ed73b96a3bfea8b44a404e30a807c0d7, type: 3}
+  - type: 1
+    sprite: {fileID: 21300000, guid: 426cbae75e3887b41b7228b1e4d55999, type: 3}
+  - type: 2
+    sprite: {fileID: 21300000, guid: a9e822e21c3844a49823632ab9d7eeb7, type: 3}
+  - type: 3
+    sprite: {fileID: 21300000, guid: caedae93199a7f8459f7e6c33f47971f, type: 3}
+  - type: 4
+    sprite: {fileID: 21300000, guid: 60b4a9531ee58d64bb1e5404bfcac276, type: 3}
+  - type: 5
+    sprite: {fileID: 21300000, guid: aab8d7cdfa687de48850ec8baf1245a7, type: 3}
