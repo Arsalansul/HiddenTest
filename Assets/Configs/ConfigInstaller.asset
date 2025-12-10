@@ -15,8 +15,8 @@ MonoBehaviour:
   levelSettingsList:
   - timerSettings:
       enabled: 1
-      timeInSeconds: 120
-    hiddenObjectsListType: 1
+      timeInSeconds: 10
+    hiddenObjectsListType: 0
     hiddenObjectsPositionsList:
     - type: 0
       position: {x: 538, y: 189}
@@ -30,11 +30,11 @@ MonoBehaviour:
     hiddenObjectsListType: 1
     hiddenObjectsPositionsList:
     - type: 3
-      position: {x: 0, y: 0}
+      position: {x: 513.7, y: -211.9}
     - type: 4
-      position: {x: 0, y: 0}
+      position: {x: -348.1, y: -175.7}
     - type: 5
-      position: {x: 0, y: 0}
+      position: {x: 457.7, y: -91.1}
   hiddenObjectsConfig:
   - type: 0
     name: Camcoder

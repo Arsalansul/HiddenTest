@@ -13,7 +13,7 @@ namespace Core
         [Inject] private List<HiddenObject> hiddenObjectsConfig;
         [Inject] private HiddenObjectView.Factory viewFactory;
 
-        private Dictionary<HiddenObjectView, HiddenObjectType> hiddenObjectViews = new();
+        private Dictionary<HiddenObjectType, HiddenObjectView> hiddenObjectViews = new();
 
         public event Action<HiddenObjectType> OnFoundObject;
         public int HiddenObjectsCount => hiddenObjectViews.Count;
@@ -37,14 +37,15 @@ namespace Core
                 hiddenObject.SetLocalPosition(hiddenObjectsPositionsList[i].position);
                 hiddenObject.OnClick += OnHiddenObjectClick;
                 
-                hiddenObjectViews.Add(hiddenObject, hiddenObjectsPositionsList[i].type);
+                hiddenObjectViews.Add(hiddeObjectConfig.type, hiddenObject);
             }
         }
 
         public void RemoveFoundObject(HiddenObjectType hiddenObjectType)
         {
-            var hiddenObjectView = hiddenObjectViews.First(v => v.Value == hiddenObjectType).Key;
-            hiddenObjectViews.Remove(hiddenObjectView);
+            var hiddenObjectView = hiddenObjectViews[hiddenObjectType];
+            hiddenObjectView.OnClick -= OnHiddenObjectClick;
+            hiddenObjectViews.Remove(hiddenObjectType);
             StartCoroutine(hiddenObjectView.FadeOut(1f, OnFadeFoundObjectView));
         }
 
@@ -55,20 +56,15 @@ namespace Core
 
         private void OnHiddenObjectClick(HiddenObjectView hiddenObject)
         {
-            if (!hiddenObjectViews.ContainsKey(hiddenObject))
-            {
-                Debug.LogError("Object not found");
-                return;
-            }
-            
-            OnFoundObject?.Invoke(hiddenObjectViews[hiddenObject]);
+            var type = hiddenObjectViews.First(v => v.Value == hiddenObject).Key;
+            OnFoundObject?.Invoke(type);
         }
 
         private void UnsubAll()
         {
             foreach (var hiddenObjectView in hiddenObjectViews)
             {
-                hiddenObjectView.Key.OnClick -= OnHiddenObjectClick;
+                hiddenObjectView.Value.OnClick -= OnHiddenObjectClick;
             }
         }
 

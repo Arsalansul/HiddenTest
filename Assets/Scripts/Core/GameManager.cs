@@ -46,6 +46,7 @@ namespace Core
         private void OnGameWin()
         {
             Debug.Log("Game Win");
+            levelsController.NextLevel();
         }
     }
 }
