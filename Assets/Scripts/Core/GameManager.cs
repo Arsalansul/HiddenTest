@@ -1,37 +1,51 @@
-using System.Collections.Generic;
-using System.Linq;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Zenject;
 
 namespace Core
 {
     public class GameManager : MonoBehaviour
     {
-        [Inject] private List<LevelSettings> levelSettingsList;
-        [Inject] private HiddenObjectsController hiddenObjectsController;
-        [Inject] private UiSearchObjectsController uiSearchObjectsController;
+        [Inject] private LevelsController levelsController;
+        [Inject] private InputSystem_Actions inputSystemActions;
 
         private void Start()
         {
-            hiddenObjectsController.InitHiddenObjects(levelSettingsList[0].hiddenObjectsPositionsList);
-            uiSearchObjectsController.InitSearchObjectsList(levelSettingsList[0].hiddenObjectsListType,
-                levelSettingsList[0].hiddenObjectsPositionsList.Select(h => h.type).ToList());
-        }
-
-        private void OnHiddenObjectClicked(HiddenObjectType hiddenObjectType)
-        {
-            uiSearchObjectsController.RemoveSearchObject(hiddenObjectType);
-            hiddenObjectsController.RemoveFoundObject(hiddenObjectType);
+            levelsController.SetLevel(0);
         }
 
         private void OnEnable()
         {
-            hiddenObjectsController.OnFoundObject += OnHiddenObjectClicked;
+            inputSystemActions.UI.Cancel.performed += OnCancelPerformed;
+            levelsController.OnGameOver += OnGameOver;
+            levelsController.OnGameWin += OnGameWin;
         }
 
         private void OnDisable()
         {
-            hiddenObjectsController.OnFoundObject -= OnHiddenObjectClicked;
+            inputSystemActions.UI.Cancel.performed -= OnCancelPerformed;
+            levelsController.OnGameOver -= OnGameOver;
+            levelsController.OnGameWin -= OnGameWin;
+        }
+
+        private void OnCancelPerformed(InputAction.CallbackContext obj)
+        {
+#if UNITY_EDITOR
+            EditorApplication.isPlaying = false;
+            return;
+#endif
+            Application.Quit();
+        }
+
+        private void OnGameOver()
+        {
+            Debug.Log("Game Over");
+        }
+
+        private void OnGameWin()
+        {
+            Debug.Log("Game Win");
         }
     }
 }

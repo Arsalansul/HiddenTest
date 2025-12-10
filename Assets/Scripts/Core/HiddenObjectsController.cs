@@ -16,6 +16,7 @@ namespace Core
         private Dictionary<HiddenObjectView, HiddenObjectType> hiddenObjectViews = new();
 
         public event Action<HiddenObjectType> OnFoundObject;
+        public int HiddenObjectsCount => hiddenObjectViews.Count;
 
         public void InitHiddenObjects(List<HiddenObjectPosition> hiddenObjectsPositionsList)
         {

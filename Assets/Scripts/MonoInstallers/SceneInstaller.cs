@@ -12,6 +12,9 @@ public class SceneInstaller : MonoInstaller
     [SerializeField] private UiSearchObjectsController uiSearchObjectsController;
     [SerializeField] private UiSearchObjectViewSettings uiSearchObjectViewSettings;
     
+    [SerializeField] private TimerController timerController;
+    [SerializeField] private LevelsController levelsController;
+    
     public override void InstallBindings()
     {
         Container.Bind<HiddenObjectsController>().FromInstance(hiddenObjectsController).AsSingle();
@@ -27,6 +30,9 @@ public class SceneInstaller : MonoInstaller
             .WithInitialSize(5)
             .FromComponentInNewPrefab(uiSearchObjectViewSettings.prefab)
             .UnderTransform(uiSearchObjectViewSettings.container);
+
+        Container.Bind<TimerController>().FromInstance(timerController).AsSingle();
+        Container.Bind<LevelsController>().FromInstance(levelsController).AsSingle();
     }
 }
 
