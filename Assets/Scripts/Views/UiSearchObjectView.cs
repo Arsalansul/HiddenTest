@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using Zenject;
 
 namespace Views
 {
@@ -27,6 +28,27 @@ namespace Views
         public void EnableText(bool enable)
         {
             text.gameObject.SetActive(enable);
+        }
+
+        public class Factory : MemoryPool<UiSearchObjectView>
+        {
+            protected override void OnDespawned(UiSearchObjectView view)
+            {
+                base.OnDespawned(view);
+                view.gameObject.SetActive(false);
+            }
+
+            protected override void OnCreated(UiSearchObjectView view)
+            {
+                base.OnCreated(view);
+                view.gameObject.SetActive(false);
+            }
+
+            protected override void OnSpawned(UiSearchObjectView view)
+            {
+                base.OnSpawned(view);
+                view.gameObject.SetActive(true);
+            }
         }
     }
 }

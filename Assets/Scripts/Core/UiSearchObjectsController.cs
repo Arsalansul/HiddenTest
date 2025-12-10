@@ -10,6 +10,7 @@ namespace Core
     {
         [Inject] private UiSearchObjectViewSettings uiSearchObjectViewSettings;
         [Inject] private List<HiddenObject> hiddenObjectsConfig;
+        [Inject] private UiSearchObjectView.Factory viewFactory;
         
         private Dictionary<HiddenObjectType, UiSearchObjectView> uiSearchObjects = new();
 
@@ -25,7 +26,8 @@ namespace Core
                     Debug.LogError("Add HiddenObjectConfig");
                     continue;
                 }
-                var uiSearchObjectView = Instantiate(uiSearchObjectViewSettings.prefab, uiSearchObjectViewSettings.container);//TODO pool
+
+                var uiSearchObjectView = viewFactory.Spawn();
                 uiSearchObjectView.SetImage(hiddeObjectConfig.uiSprite);
                 uiSearchObjectView.SetText(hiddeObjectConfig.name);
                 SwitchViewType(hiddenObjectsListType, uiSearchObjectView);
@@ -38,7 +40,7 @@ namespace Core
         {
             var uiSearchObjectView = uiSearchObjects[hiddenObjectType];
             uiSearchObjects.Remove(hiddenObjectType);
-            Destroy(uiSearchObjectView.gameObject);//TODO pool
+            viewFactory.Despawn(uiSearchObjectView);
         }
 
         private void SwitchViewType(HiddenObjectsListType hiddenObjectsListType, UiSearchObjectView uiSearchObjectView)

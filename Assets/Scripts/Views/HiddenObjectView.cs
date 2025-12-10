@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Zenject;
 
 namespace Views
 {
@@ -47,10 +48,33 @@ namespace Views
             callback?.Invoke(this);
         }
         
-        private void OnEnable()
+        private void OnSpawn()
         {
-            image.SetNativeSize();
             image.raycastTarget = true;
+            var startColor = image.color;
+            image.color = new Color(startColor.r, startColor.g, startColor.b, 1f);
+        }
+
+        public class Factory : MemoryPool<HiddenObjectView>
+        {
+            protected override void OnDespawned(HiddenObjectView view)
+            {
+                base.OnDespawned(view);
+                view.gameObject.SetActive(false);
+            }
+
+            protected override void OnCreated(HiddenObjectView view)
+            {
+                base.OnCreated(view);
+                view.gameObject.SetActive(false);
+            }
+
+            protected override void OnSpawned(HiddenObjectView view)
+            {
+                base.OnSpawned(view);
+                view.OnSpawn();
+                view.gameObject.SetActive(true);
+            }
         }
     }
 }

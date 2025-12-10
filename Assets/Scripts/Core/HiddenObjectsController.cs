@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -12,6 +11,7 @@ namespace Core
     {
         [Inject] private HiddenObjectViewSettings hiddenObjectViewSettings;
         [Inject] private List<HiddenObject> hiddenObjectsConfig;
+        [Inject] private HiddenObjectView.Factory viewFactory;
 
         private Dictionary<HiddenObjectView, HiddenObjectType> hiddenObjectViews = new();
 
@@ -30,7 +30,8 @@ namespace Core
                     Debug.LogError("Add HiddenObjectConfig");
                     continue;
                 }
-                var hiddenObject = Instantiate(hiddenObjectViewSettings.prefab, hiddenObjectViewSettings.container);//TODO pool
+
+                var hiddenObject = viewFactory.Spawn();
                 hiddenObject.SetImage(hiddeObjectConfig.sceneSprite);
                 hiddenObject.SetLocalPosition(hiddenObjectsPositionsList[i].position);
                 hiddenObject.OnClick += OnHiddenObjectClick;
@@ -48,7 +49,7 @@ namespace Core
 
         private void OnFadeFoundObjectView(HiddenObjectView hiddenObjectView)
         {
-            Destroy(hiddenObjectView.gameObject);//TODO pool
+            viewFactory.Despawn(hiddenObjectView);
         }
 
         private void OnHiddenObjectClick(HiddenObjectView hiddenObject)

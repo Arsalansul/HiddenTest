@@ -16,9 +16,17 @@ public class SceneInstaller : MonoInstaller
     {
         Container.Bind<HiddenObjectsController>().FromInstance(hiddenObjectsController).AsSingle();
         Container.Bind<HiddenObjectViewSettings>().FromInstance(hiddenObjectViewSettings).AsCached();
+        Container.BindMemoryPool<HiddenObjectView, HiddenObjectView.Factory>()
+            .WithInitialSize(5)
+            .FromComponentInNewPrefab(hiddenObjectViewSettings.prefab)
+            .UnderTransform(hiddenObjectViewSettings.container);
         
         Container.Bind<UiSearchObjectsController>().FromInstance(uiSearchObjectsController).AsSingle();
         Container.Bind<UiSearchObjectViewSettings>().FromInstance(uiSearchObjectViewSettings).AsCached();
+        Container.BindMemoryPool<UiSearchObjectView, UiSearchObjectView.Factory>()
+            .WithInitialSize(5)
+            .FromComponentInNewPrefab(uiSearchObjectViewSettings.prefab)
+            .UnderTransform(uiSearchObjectViewSettings.container);
     }
 }
 
