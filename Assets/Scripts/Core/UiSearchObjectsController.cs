@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -11,12 +12,17 @@ namespace Core
         [Inject] private UiSearchObjectViewSettings uiSearchObjectViewSettings;
         [Inject] private List<HiddenObject> hiddenObjectsConfig;
         [Inject] private UiSearchObjectView.Factory viewFactory;
+
+        public event Action<HiddenObjectType> onShow;
         
         private Dictionary<HiddenObjectType, UiSearchObjectView> uiSearchObjects = new();
 
-        public void InitSearchObjectsList(HiddenObjectsListType hiddenObjectsListType, List<HiddenObjectType> hiddenObjectList)
+        private int maxShowCount;
+        
+        public void InitSearchObjectsList(HiddenObjectsListType hiddenObjectsListType, List<HiddenObjectType> hiddenObjectList, int maxShowCount)
         {
             uiSearchObjects.Clear();
+            this.maxShowCount = maxShowCount;
             
             for (int i = 0; i < hiddenObjectList.Count; i++)
             {
@@ -33,6 +39,11 @@ namespace Core
                 SwitchViewType(hiddenObjectsListType, uiSearchObjectView);
                 
                 uiSearchObjects.Add(hiddenObjectList[i], uiSearchObjectView);
+
+                if (i < maxShowCount)
+                {
+                    Show(hiddenObjectList[i]);
+                }
             }
         }
 
@@ -41,6 +52,18 @@ namespace Core
             var uiSearchObjectView = uiSearchObjects[hiddenObjectType];
             uiSearchObjects.Remove(hiddenObjectType);
             viewFactory.Despawn(uiSearchObjectView);
+
+            if (uiSearchObjects.Count >= maxShowCount)
+            {
+                var uiSearchObject = uiSearchObjects.ElementAt(maxShowCount - 1);
+                Show(uiSearchObject.Key);
+            }
+        }
+
+        private void Show(HiddenObjectType hiddenObjectType)
+        {
+            uiSearchObjects[hiddenObjectType].Show();
+            onShow?.Invoke(hiddenObjectType);
         }
 
         private void SwitchViewType(HiddenObjectsListType hiddenObjectsListType, UiSearchObjectView uiSearchObjectView)

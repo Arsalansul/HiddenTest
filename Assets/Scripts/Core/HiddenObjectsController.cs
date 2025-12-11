@@ -49,6 +49,12 @@ namespace Core
             StartCoroutine(hiddenObjectView.FadeOut(1f, OnFadeFoundObjectView));
         }
 
+        public void SetInteractable(HiddenObjectType hiddenObjectType, bool interactable)
+        {
+            var hiddenObjectView = hiddenObjectViews[hiddenObjectType];
+            hiddenObjectView.SetInteractable(interactable);
+        }
+
         private void OnFadeFoundObjectView(HiddenObjectView hiddenObjectView)
         {
             viewFactory.Despawn(hiddenObjectView);

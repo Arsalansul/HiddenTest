@@ -37,7 +37,7 @@ namespace Core
         private void SetLevel(LevelSettings levelSettings)
         {
             hiddenObjectsController.InitHiddenObjects(levelSettings.hiddenObjectsPositionsList);
-            uiSearchObjectsController.InitSearchObjectsList(levelSettings.hiddenObjectsListType, levelSettings.hiddenObjectsPositionsList.Select(h => h.type).ToList());
+            uiSearchObjectsController.InitSearchObjectsList(levelSettings.hiddenObjectsListType, levelSettings.hiddenObjectsPositionsList.Select(h => h.type).ToList(), levelsConfig.maxSearchObjects);
 
             if (levelSettings.timerSettings.enabled)
             {
@@ -62,16 +62,23 @@ namespace Core
             OnGameOver?.Invoke();
         }
 
+        private void OnUiSearchObjectShow(HiddenObjectType hiddenObjectType)
+        {
+            hiddenObjectsController.SetInteractable(hiddenObjectType, true);
+        }
+
         private void OnEnable()
         {
             timerController.OnTimerEnd += OnTimerEnded;
             hiddenObjectsController.OnFoundObject += OnHiddenObjectClicked;
+            uiSearchObjectsController.onShow += OnUiSearchObjectShow;
         }
 
         private void OnDisable()
         {
             timerController.OnTimerEnd -= OnTimerEnded;
             hiddenObjectsController.OnFoundObject -= OnHiddenObjectClicked;
+            uiSearchObjectsController.onShow -= OnUiSearchObjectShow;
         }
     }
 }

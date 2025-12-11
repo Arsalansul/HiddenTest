@@ -47,12 +47,18 @@ namespace Views
             image.color = endColor;
             callback?.Invoke(this);
         }
+
+        public void SetInteractable(bool interactable)
+        {
+            image.raycastTarget = interactable;
+        }
         
         private void OnSpawn()
         {
             image.raycastTarget = true;
             var startColor = image.color;
             image.color = new Color(startColor.r, startColor.g, startColor.b, 1f);
+            SetInteractable(false);
         }
 
         public class Factory : MemoryPool<HiddenObjectView>

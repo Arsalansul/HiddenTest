@@ -30,6 +30,16 @@ namespace Views
             text.gameObject.SetActive(enable);
         }
 
+        public void Show()
+        {
+            gameObject.SetActive(true);
+        }
+
+        public void Hide()
+        {
+            gameObject.SetActive(false);
+        }
+
         public class Factory : MemoryPool<UiSearchObjectView>
         {
             protected override void OnDespawned(UiSearchObjectView view)
@@ -47,7 +57,7 @@ namespace Views
             protected override void OnSpawned(UiSearchObjectView view)
             {
                 base.OnSpawned(view);
-                view.gameObject.SetActive(true);
+                view.gameObject.SetActive(false);
             }
         }
     }

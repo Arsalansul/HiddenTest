@@ -26,6 +26,10 @@ MonoBehaviour:
         position: {x: -298.8, y: 178.6}
       - type: 2
         position: {x: -227, y: -288}
+      - type: 3
+        position: {x: 513.7, y: -211.9}
+      - type: 4
+        position: {x: -348.1, y: -175.7}
     - timerSettings:
         enabled: 1
         timeInSeconds: 10
