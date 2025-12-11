@@ -17,11 +17,17 @@ namespace Core
         {
             SetTimer(time);
             active = true;
+            timerView.gameObject.SetActive(true);
         }
 
         public void StopTimer()
         {
             active = false;
+        }
+
+        public void HideTimer()
+        {
+            timerView.gameObject.SetActive(false);
         }
 
         private void SetTimer(float time)

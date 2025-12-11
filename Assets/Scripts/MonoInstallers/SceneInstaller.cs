@@ -9,11 +9,16 @@ public class SceneInstaller : MonoInstaller
     [SerializeField] private HiddenObjectsController hiddenObjectsController;
     [SerializeField] private HiddenObjectViewSettings hiddenObjectViewSettings;
     
+    [Space]
     [SerializeField] private UiSearchObjectsController uiSearchObjectsController;
     [SerializeField] private UiSearchObjectViewSettings uiSearchObjectViewSettings;
     
+    [Space]
     [SerializeField] private TimerController timerController;
     [SerializeField] private LevelsController levelsController;
+    
+    [Space]
+    [SerializeField] private WindowsController windowsController;
     
     public override void InstallBindings()
     {
@@ -33,6 +38,8 @@ public class SceneInstaller : MonoInstaller
 
         Container.Bind<TimerController>().FromInstance(timerController).AsSingle();
         Container.Bind<LevelsController>().FromInstance(levelsController).AsSingle();
+        
+        Container.Bind<WindowsController>().FromInstance(windowsController).AsSingle();
     }
 }
 

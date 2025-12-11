@@ -9,6 +9,7 @@ namespace Core
     {
         [Inject] private LevelsController levelsController;
         [Inject] private InputSystem_Actions inputSystemActions;
+        [Inject] private WindowsController windowsController;
 
         private void Start()
         {
@@ -18,15 +19,19 @@ namespace Core
         private void OnEnable()
         {
             inputSystemActions.UI.Cancel.performed += OnCancelPerformed;
-            levelsController.OnGameOver += OnGameOver;
-            levelsController.OnGameWin += OnGameWin;
+            levelsController.OnGameOver += windowsController.GameOver;
+            levelsController.OnGameWin += windowsController.Win;
+            windowsController.OnRematch += levelsController.Rematch;
+            windowsController.OnNextLevel += levelsController.NextLevel;
         }
 
         private void OnDisable()
         {
             inputSystemActions.UI.Cancel.performed -= OnCancelPerformed;
-            levelsController.OnGameOver -= OnGameOver;
-            levelsController.OnGameWin -= OnGameWin;
+            levelsController.OnGameOver -= windowsController.GameOver;
+            levelsController.OnGameWin -= windowsController.Win;
+            windowsController.OnRematch -= levelsController.Rematch;
+            windowsController.OnNextLevel -= levelsController.NextLevel;
         }
 
         private void OnCancelPerformed(InputAction.CallbackContext obj)
@@ -36,17 +41,6 @@ namespace Core
             return;
 #endif
             Application.Quit();
-        }
-
-        private void OnGameOver()
-        {
-            Debug.Log("Game Over");
-        }
-
-        private void OnGameWin()
-        {
-            Debug.Log("Game Win");
-            levelsController.NextLevel();
         }
     }
 }

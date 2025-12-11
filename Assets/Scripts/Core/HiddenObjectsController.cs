@@ -20,8 +20,7 @@ namespace Core
 
         public void InitHiddenObjects(List<HiddenObjectPosition> hiddenObjectsPositionsList)
         {
-            UnsubAll();
-            hiddenObjectViews.Clear();
+            DespawnAll();
             
             for (int i = 0; i < hiddenObjectsPositionsList.Count; i++)
             {
@@ -72,6 +71,16 @@ namespace Core
             {
                 hiddenObjectView.Value.OnClick -= OnHiddenObjectClick;
             }
+        }
+
+        private void DespawnAll()
+        {
+            UnsubAll();
+            foreach (var hiddenObjectView in hiddenObjectViews)
+            {
+                viewFactory.Despawn(hiddenObjectView.Value);
+            }
+            hiddenObjectViews.Clear();
         }
 
         private void OnDestroy()

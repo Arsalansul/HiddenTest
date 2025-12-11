@@ -33,6 +33,11 @@ namespace Core
         {
             SetLevel(currentLevel + 1);
         }
+
+        public void Rematch()
+        {
+            SetLevel(currentLevel);
+        }
         
         private void SetLevel(LevelSettings levelSettings)
         {
@@ -42,6 +47,10 @@ namespace Core
             if (levelSettings.timerSettings.enabled)
             {
                 timerController.InitTimer(levelSettings.timerSettings.timeInSeconds);
+            }
+            else
+            {
+                timerController.HideTimer();
             }
         }
 

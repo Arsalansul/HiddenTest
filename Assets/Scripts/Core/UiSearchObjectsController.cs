@@ -21,7 +21,7 @@ namespace Core
         
         public void InitSearchObjectsList(HiddenObjectsListType hiddenObjectsListType, List<HiddenObjectType> hiddenObjectList, int maxShowCount)
         {
-            uiSearchObjects.Clear();
+            DespawnAll();
             this.maxShowCount = maxShowCount;
             
             for (int i = 0; i < hiddenObjectList.Count; i++)
@@ -80,6 +80,15 @@ namespace Core
                     uiSearchObjectView.EnableText(true);
                     break;
             }
+        }
+
+        private void DespawnAll()
+        {
+            foreach (var uiSearchObject in uiSearchObjects)
+            {
+                viewFactory.Despawn(uiSearchObject.Value);
+            }
+            uiSearchObjects.Clear();
         }
     }
 }
