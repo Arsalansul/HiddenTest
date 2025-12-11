@@ -6,13 +6,20 @@ using Zenject;
 [CreateAssetMenu(fileName = "ConfigInstaller", menuName = "Configs/ConfigInstaller")]
 public class ConfigInstaller : ScriptableObjectInstaller<ConfigInstaller>
 {
-    public List<LevelSettings> levelSettingsList;
+    public LevelsConfig levelsConfig;
     public List<HiddenObject> hiddenObjectsConfig;
     public override void InstallBindings()
     {
-        Container.BindInstance(levelSettingsList).AsCached();
+        Container.BindInstance(levelsConfig).AsCached();
         Container.BindInstance(hiddenObjectsConfig).AsCached();
     }
+}
+
+[Serializable]
+public class LevelsConfig
+{
+    public int maxSearchObjects = 3;
+    public List<LevelSettings> levelSettings;
 }
 
 [Serializable]

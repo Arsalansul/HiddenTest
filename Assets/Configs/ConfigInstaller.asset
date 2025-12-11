@@ -12,29 +12,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fe10f19c1745c04f858a282e89e25a5, type: 3}
   m_Name: ConfigInstaller
   m_EditorClassIdentifier: Assembly-CSharp::ConfigInstaller
-  levelSettingsList:
-  - timerSettings:
-      enabled: 1
-      timeInSeconds: 10
-    hiddenObjectsListType: 0
-    hiddenObjectsPositionsList:
-    - type: 0
-      position: {x: 538, y: 189}
-    - type: 1
-      position: {x: -298.8, y: 178.6}
-    - type: 2
-      position: {x: -227, y: -288}
-  - timerSettings:
-      enabled: 1
-      timeInSeconds: 180
-    hiddenObjectsListType: 1
-    hiddenObjectsPositionsList:
-    - type: 3
-      position: {x: 513.7, y: -211.9}
-    - type: 4
-      position: {x: -348.1, y: -175.7}
-    - type: 5
-      position: {x: 457.7, y: -91.1}
+  levelsConfig:
+    maxSearchObjects: 3
+    levelSettings:
+    - timerSettings:
+        enabled: 1
+        timeInSeconds: 10
+      hiddenObjectsListType: 0
+      hiddenObjectsPositionsList:
+      - type: 0
+        position: {x: 538, y: 189}
+      - type: 1
+        position: {x: -298.8, y: 178.6}
+      - type: 2
+        position: {x: -227, y: -288}
+    - timerSettings:
+        enabled: 1
+        timeInSeconds: 10
+      hiddenObjectsListType: 1
+      hiddenObjectsPositionsList:
+      - type: 3
+        position: {x: 513.7, y: -211.9}
+      - type: 4
+        position: {x: -348.1, y: -175.7}
+      - type: 5
+        position: {x: 457.7, y: -91.1}
   hiddenObjectsConfig:
   - type: 0
     name: Camcoder
